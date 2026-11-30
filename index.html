@@ -1,54 +1,253 @@
-[![Duo Shop](logo-crop.png)](#inicio)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duo Shop — AirPods Pro 2ª gen · Tijuana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --ink:#fff; --mute:#a8a8a8; --line:rgba(255,255,255,.14);
+  --card:#0d0d0d; --silver:#d9d9d9;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
 
-- [Producto](#producto)
-- [Entregas](#entregas)
-- [Contacto](#contacto)
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 5vw;background:linear-gradient(#000 40%,rgba(0,0,0,0));}
+nav img{height:54px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+nav ul a{color:var(--mute);transition:color .2s}
+nav ul a:hover{color:#fff}
+@media(max-width:640px){nav ul{display:none}}
 
-Duo Shop · Tijuana
+/* HERO SCROLL STORY */
+.story{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,#1b1b1b 0%,#000 62%)}
+.intro,.outro{position:absolute;left:0;right:0;text-align:center;padding:0 6vw;will-change:opacity,transform}
+.intro{top:11vh}
+.eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--mute)}
+.intro h1,.outro h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.04;margin-top:.5rem}
+.outro{bottom:7vh;opacity:0}
+.outro h2{font-size:clamp(2rem,5vw,3.6rem)}
+.outro .btns{margin-top:1.2rem}
+.hint{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);font-size:.64rem;letter-spacing:.35em;text-transform:uppercase;color:var(--mute)}
+.hint:after{content:"";display:block;width:1px;height:34px;background:linear-gradient(#fff,transparent);margin:10px auto 0;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-![Duo Shop](logo-crop.png)
+/* SECUENCIA DE VIDEO */
+.seq{position:absolute;left:50%;top:54%;width:min(100vw,1600px);height:auto;aspect-ratio:1920/886;transform:translate(-50%,-50%);mix-blend-mode:lighten;will-change:opacity;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 
-Segunda generación · USB-C
+/* PHOTO CARD */
+.photo{mix-blend-mode:lighten;position:absolute;width:min(78vw,520px,76vh);opacity:0;will-change:transform,opacity;top:50%;left:50%;margin:-1px 0 0 -1px}
+.photo img{width:100%;height:auto}
 
-## AirPods Pro 2ª gen
+/* SECTIONS */
+section.blk{padding:110px 6vw;max-width:1120px;margin:0 auto}
+.kicker{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);margin-bottom:.8rem}
+h2.t{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin-bottom:1.2rem}
+.lead{max-width:560px;color:var(--mute);font-size:1rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.stage .btns{pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:1px solid #fff;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.25s;background:transparent;color:#fff;cursor:pointer}
+.btn.solid{background:#fff;color:#000}
+.btn:hover{background:#fff;color:#000}
+.btn.solid:hover{background:transparent;color:#fff}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
 
-[Pedir por WhatsApp](https://wa.me/526645233427) [Ver entregas](#entregas)
+/* PRODUCT */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.prod .pic{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(255,255,255,.05)}
+.specs{list-style:none;margin:1.6rem 0 2rem;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.specs span:first-child{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
+.price{font-family:var(--serif);font-size:1.7rem;margin-bottom:1.4rem}
+@media(max-width:760px){.prod{grid-template-columns:1fr;gap:34px}}
 
-Desliza
+/* ENTREGAS */
+.deliv{border-top:1px solid var(--line)}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:2.4rem}
+.pt{border:1px solid var(--line);padding:26px;background:var(--card);transition:.3s}
+.pt{display:block}
+.pt .go{display:inline-block;margin-top:.9rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);font-weight:500}
+.pt:hover{border-color:#fff;transform:translateY(-4px)}
+.pt .n{font-family:var(--serif);font-size:2.2rem;color:var(--silver);line-height:1}
+.pt h3{font-weight:500;font-size:.95rem;margin:.7rem 0 .2rem}
+.pt p{font-size:.8rem;color:var(--mute)}
+.tag{display:inline-block;margin-top:.8rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:1px dashed #777;color:#999;padding:3px 8px}
+.note{margin-top:1.6rem;font-size:.8rem;color:var(--mute)}
 
-![AirPods Pro 2ª generación](airpods-pro2.png)
+/* CONTACT */
+.contact{text-align:center;border-top:1px solid var(--line)}
+.contact .lead{margin:0 auto 2.2rem}
+.big-num{font-family:var(--serif);font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1.6rem;letter-spacing:.04em}
+footer{padding:36px 6vw 90px;text-align:center;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:#666;border-top:1px solid var(--line)}
+footer img{height:70px;margin:0 auto 10px}
 
-El producto
+/* WA FLOAT */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(255,255,255,.18);transition:.25s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:28px;height:28px;fill:#000}
 
-## AirPods Pro 2ª generación
+@media(prefers-reduced-motion:reduce){
+  .story{height:auto}.stage{position:relative;height:auto;padding:130px 0 60px;flex-direction:column;gap:30px}
+  .seq,.hint{display:none}.photo{position:relative;opacity:1;top:auto;left:auto;margin:0}
+  .intro,.outro{position:relative;opacity:1;top:auto;bottom:auto}
+}
+</style>
+</head>
+<body>
 
-Solo vendemos un modelo, para que sepas exactamente lo que compras. Se entrega en su caja, con estuche de carga USB-C.
+<nav>
+  <a href="#inicio"><img src="logo-crop.png" alt="Duo Shop"></a>
+  <ul>
+    <li><a href="#producto">Producto</a></li>
+    <li><a href="#entregas">Entregas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
 
-- ModeloAirPods Pro · 2ª gen
-- EstucheCarga USB-C
-- IncluyeCaja y estuche
-- EntregaPuntos en Tijuana
+<!-- HERO / SCROLL STORY -->
+<div class="story" id="inicio">
+  <div class="stage">
+    <div class="intro" id="intro">
+      <p class="eyebrow">Duo Shop · Tijuana</p>
+    </div>
 
-$450 MXN
+    <canvas class="seq" id="seq" width="1920" height="886"></canvas>
 
-[Quiero los míos](https://wa.me/526645233427?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20AirPods%20Pro%202)
+    <div class="photo" id="photo"><img src="logo-crop.png" alt="Duo Shop"></div>
 
-Entregas
+    <div class="outro" id="outro">
+      <p class="eyebrow">Segunda generación · USB-C</p>
+      <h2>AirPods Pro 2ª gen</h2>
+      <div class="btns">
+        <a class="btn solid" href="https://wa.me/526645233427" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn" href="#entregas">Ver entregas</a>
+      </div>
+    </div>
 
-## Nos vemos en tu zona.
+    <div class="hint" id="hint">Desliza</div>
+  </div>
+</div>
 
-Entregamos en varios puntos de Tijuana. Escríbenos, elegimos el más cercano a ti y coordinamos día y hora.
+<!-- PRODUCTO -->
+<section class="blk" id="producto">
+  <div class="prod">
+    <div class="pic reveal"><img src="airpods-pro2.png" alt="AirPods Pro 2ª generación" loading="lazy"></div>
+    <div class="reveal">
+      <p class="kicker">El producto</p>
+      <h2 class="t">AirPods Pro<br>2ª generación</h2>
+      <p class="lead">Solo vendemos un modelo, para que sepas exactamente lo que compras. Se entrega en su caja, con estuche de carga USB-C.</p>
+      <ul class="specs">
+        <li><span>Modelo</span><span>AirPods Pro · 2ª gen</span></li>
+        <li><span>Estuche</span><span>Carga USB-C</span></li>
+        <li><span>Incluye</span><span>Caja y estuche</span></li>
+        <li><span>Entrega</span><span>Puntos en Tijuana</span></li>
+      </ul>
+      <div class="price">$450 MXN</div>
+      <a class="btn solid" href="https://wa.me/526645233427?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20AirPods%20Pro%202" target="_blank" rel="noopener">Quiero los míos</a>
+    </div>
+  </div>
+</section>
 
-[01 Plaza 2000 Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=Plaza%202000%20Tijuana) [02 Ley del Dorado Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=Ley%20del%20Dorado%20Tijuana) [03 Calimax Villa Fontana Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=Calimax%20Villa%20Fontana%20Tijuana) [04 Puente del Pípila Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=Puente%20del%20P%C3%ADpila%20Tijuana) [05 Villas Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=Villas%20Tijuana) [06 CBTIS 116 Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=CBTIS%20116%20Tijuana) [07 CETYS 58 Punto de entrega Ver en Google Maps →](https://www.google.com/maps/search/?api=1&query=CETYS%20Universidad%20Tijuana)
+<!-- ENTREGAS -->
+<section class="blk deliv" id="entregas">
+  <div class="reveal">
+    <p class="kicker">Entregas</p>
+    <h2 class="t">Nos vemos en tu zona.</h2>
+    <p class="lead">Entregamos en varios puntos de Tijuana. Escríbenos, elegimos el más cercano a ti y coordinamos día y hora.</p>
+  </div>
+  <div class="points">
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza%202000%20Tijuana" target="_blank" rel="noopener"><div class="n">01</div><h3>Plaza 2000</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Ley%20del%20Dorado%20Tijuana" target="_blank" rel="noopener"><div class="n">02</div><h3>Ley del Dorado</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Calimax%20Villa%20Fontana%20Tijuana" target="_blank" rel="noopener"><div class="n">03</div><h3>Calimax Villa Fontana</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Puente%20del%20P%C3%ADpila%20Tijuana" target="_blank" rel="noopener"><div class="n">04</div><h3>Puente del Pípila</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Villas%20Tijuana" target="_blank" rel="noopener"><div class="n">05</div><h3>Villas</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=CBTIS%20116%20Tijuana" target="_blank" rel="noopener"><div class="n">06</div><h3>CBTIS 116</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+    <a class="pt reveal" href="https://www.google.com/maps/search/?api=1&amp;query=CETYS%20Universidad%20Tijuana" target="_blank" rel="noopener"><div class="n">07</div><h3>CETYS 58</h3><p>Punto de entrega</p><span class="go">Ver en Google Maps →</span></a>
+  </div>
+</section>
 
-Contacto
+<!-- CONTACTO -->
+<section class="blk contact" id="contacto">
+  <div class="reveal">
+    <p class="kicker">Contacto</p>
+    <h2 class="t">Hablemos.</h2>
+    <p class="lead">Escríbenos para precio, disponibilidad y el punto de entrega que te quede mejor.</p>
+    <div class="big-num">664 523 3427</div>
+    <div class="btns">
+      <a class="btn solid" href="https://wa.me/526645233427" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://www.instagram.com/duoshop.__" target="_blank" rel="noopener">Instagram @duoshop.__</a>
+    </div>
+  </div>
+</section>
 
-## Hablemos.
+<footer>
+  <img src="logo-crop.png" alt="Duo Shop">
+  © Duo Shop · Tijuana, B.C.
+</footer>
 
-Escríbenos para precio, disponibilidad y el punto de entrega que te quede mejor.
+<a class="wa" href="https://wa.me/526645233427" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.07-1.5A9.94 9.94 0 1 0 12.04 2zm0 1.8a8.13 8.13 0 1 1-4.3 15.05l-.3-.19-3 .88.9-2.92-.2-.31A8.13 8.13 0 0 1 12.04 3.8zm-3 3.9c-.2 0-.5.07-.77.37-.26.3-1 1-1 2.4s1.03 2.8 1.17 3c.15.2 2 3.2 4.95 4.35 2.45.97 2.95.78 3.48.73.53-.05 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.35-.3-.15-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.15-.2.3-.75.93-.92 1.12-.17.2-.34.22-.63.07-.3-.15-1.24-.46-2.37-1.46-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.6-.9-2.17-.23-.55-.47-.48-.65-.49h-.55z"/></svg>
+</a>
 
-664 523 3427
+<script>
+(function(){
+  var story=document.querySelector('.story');
+  var intro=document.getElementById('intro'), outro=document.getElementById('outro');
+  var cv=document.getElementById('seq'), ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high';
+  var photo=document.getElementById('photo'), hint=document.getElementById('hint');
+  var N=166, frames=new Array(N), last=-1;
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  function seg(p,a,b){return cl((p-a)/(b-a))}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function src(i){return 'frames/f'+String(i+1).padStart(3,'0')+'.webp'}
+  function draw(i){
+    var im=frames[i]; if(!im||!im.complete||!im.naturalWidth){ // usa el cuadro más cercano ya cargado
+      for(var d=1;d<N;d++){var a=frames[i-d],b=frames[i+d];
+        if(a&&a.complete&&a.naturalWidth){im=a;break} if(b&&b.complete&&b.naturalWidth){im=b;break}}
+    }
+    if(im&&im.complete&&im.naturalWidth){ctx.drawImage(im,0,0,cv.width,cv.height);last=i}
+  }
+  for(var k=0;k<N;k++){var im=new Image();im.onload=(function(k){return function(){if(k===0||k===cur)draw(cur)}})(k);im.src=src(k);frames[k]=im}
+  var cur=0;
+  function update(){
+    var r=story.getBoundingClientRect(), vh=window.innerHeight;
+    var p=cl(-r.top/(r.height-vh));
+    var i=seg(p,0.04,0.2);
+    intro.style.opacity=1-i; intro.style.transform='translateY('+(-30*i)+'px)';
+    hint.style.opacity=1-seg(p,0,0.08);
+    // cuadros del video según el scroll
+    cur=Math.round(seg(p,0.03,0.72)*(N-1));
+    if(cur!==last) draw(cur);
+    // video -> logo
+    var c=ease(seg(p,0.74,0.9));
+    cv.style.opacity=1-c;
+    photo.style.opacity=c;
+    var ps=0.86+0.14*c;
+    photo.style.transform='translate(-50%,-64%) scale('+ps+')';
+    var t=seg(p,0.88,0.98);
+    outro.style.opacity=t; outro.style.transform='translateY('+((1-t)*24)+'px)';
+    outro.style.pointerEvents=t>.5?'auto':'none';
+  }
+  var tick=false;
+  function onScroll(){ if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false;});} }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',update);
+  update();
 
-[WhatsApp](https://wa.me/526645233427) [Instagram @duoshop.\_\_](https://www.instagram.com/duoshop.__)
-
-![Duo Shop](logo-crop.png) © Duo Shop · Tijuana, B.C.
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
+})();
+</script>
+</body>
+</html>
